@@ -13,7 +13,7 @@ function describeCustomer(customer){
     return customer.name + '(' + customer.tier + ')' + " " + address;
 
 }
-console.log(describeCustomer(customers[4]));
+//console.log(describeCustomer(customers[0]));
 
 
 //Take the spaces form the emails
@@ -149,3 +149,4 @@ function toJsonString(obj) {
 function fromJsonString(str) {
     return JSON.parse(str);
 }
+
