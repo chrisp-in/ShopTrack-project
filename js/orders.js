@@ -172,4 +172,86 @@ function randomPromoCode(length) {
   return code;
 }
 
+// ___________________ Part 7 Error handling ____________________
+
+function createOrder(input, list, customerList){
+  if(!isValidOrderInput(input)){throw new Error('Invalid order input.');}
+  let customer = customerList.find((cus)=>{return input.customerId === cus.id});
+  if(!customer){throw new Error("Customer Not found");}
+  //this will return object with every product id and available stock like this : stockById = {"C001": 35};
+  const stockById = {};
+  for (let i = 0; i < list.length; i++) {
+    stockById[list[i].id] = list[i].stock;
+  }
+  let total = 0;
+
+  for (let i = 0; i < input.items.length; i++) {
+    const item = input.items[i];
+    const product = list.find((pro) => pro.id === item.productId);
+
+    if (!product) {
+      throw new Error(`Product not found: ${item.productId}`);
+    }
+
+    const available = stockById[product.id];
+    if (item.qty > available) {
+      throw new Error(
+        `Not enough stock for ${product.id} (requested ${item.qty}, available ${available})`
+      );
+    }
+
+    stockById[product.id] = available - item.qty;
+    total += product.price * item.qty;
+  }
+
+  const updatedProducts = list.map((pro) => ({
+    ...pro,
+    stock: stockById[pro.id]
+  }));
+
+  const order = {
+    id: `O00${orders.length + 1}`,
+    customerId: input.customerId,
+    date: new Date().toISOString().slice(0, 10),
+    status: "pending",
+    total,
+    items: input.items.map((item) => ({ ...item }))
+  };
+
+  return { order, updatedProducts };
+}
+
+// 
+const AllowedTransitions  = {
+  pending: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [],
+  cancelled: []
+};
+
+function updateStatus(order, newStatus) {
+  if (!order || typeof order !== "object") {
+    throw new Error("Invalid order");
+  }
+
+  const currentStatus = order.status;
+  const allowedNext = AllowedTransitions[currentStatus] || [];
+
+  if (!allowedNext.includes(newStatus)) {
+    throw new Error(`Cannot change status from ${currentStatus} to ${newStatus}`);
+  }
+
+  const updatedOrder = {
+    ...order,
+    status: newStatus,
+    items: Array.isArray(order.items)
+      ? order.items.map((item) => ({ ...item }))
+      : order.items
+  };
+
+  return updatedOrder;
+}
+
+
+
 
