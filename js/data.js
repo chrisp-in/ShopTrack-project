@@ -1,4 +1,4 @@
-var products = [
+export var products = [
   { id: "P001", name: "Wireless Mouse", category: "accessories", price: 15000, stock: 25, tags: ["wireless", "usb"] },
   { id: "P002", name: "Mechanical Keyboard", category: "accessories", price: 65000, stock: 10, tags: ["rgb", "usb"] },
   { id: "P003", name: "27 inch Monitor", category: "displays", price: 280000, stock: 4, tags: ["hdmi", "4k"] },
@@ -9,7 +9,7 @@ var products = [
   { id1: "P008", name: "Noise Cancelling Headphones", category: "audio", price: 120000, stock: 6, tags: ["wireless", "bluetooth"] }
 ];
 
-var customers = [
+export var customers = [
   { id: "C001", name: "Aline Uwase", email: "aline@example.com", tier: "gold", address: { city: "Kigali", district: "Gasabo" } },
   { id: "C002", name: "Eric Mugisha", email: "eric@example.com", tier: "silver", address: { city: "Kigali", district: "Kicukiro" } },
   { id: "C003", name: "Diane Ishimwe", email: "  diane@example.com ", tier: "bronze", address: { city: "Musanze" } },
