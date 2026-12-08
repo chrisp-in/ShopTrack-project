@@ -1,5 +1,5 @@
 // check is the input is valid
-// this file include part 6 just without error handling 
+// this file include part 6 just without error handling
 
 function isValidOrderInput(input) {
   if (typeof input !== "object" || input === null) {
@@ -78,7 +78,11 @@ function bestCustomer(orderList, productList, customerList) {
   let best = null;
   let bestTotal = -1;
   for (let i = 0; i < customerList.length; i++) {
-    let spent = totalSpentByCustomer(orderList, productList, customerList[i].id);
+    let spent = totalSpentByCustomer(
+      orderList,
+      productList,
+      customerList[i].id,
+    );
     if (spent > bestTotal) {
       bestTotal = spent;
       best = customerList[i];
@@ -174,10 +178,16 @@ function randomPromoCode(length) {
 
 // ___________________ Part 7 Error handling ____________________
 
-function createOrder(input, list, customerList){
-  if(!isValidOrderInput(input)){throw new Error('Invalid order input.');}
-  let customer = customerList.find((cus)=>{return input.customerId === cus.id});
-  if(!customer){throw new Error("Customer Not found");}
+function createOrder(input, list, customerList) {
+  if (!isValidOrderInput(input)) {
+    throw new Error("Invalid order input.");
+  }
+  let customer = customerList.find((cus) => {
+    return input.customerId === cus.id;
+  });
+  if (!customer) {
+    throw new Error("Customer Not found");
+  }
   //this will return object with every product id and available stock like this : stockById = {"C001": 35};
   const stockById = {};
   for (let i = 0; i < list.length; i++) {
@@ -196,7 +206,7 @@ function createOrder(input, list, customerList){
     const available = stockById[product.id];
     if (item.qty > available) {
       throw new Error(
-        `Not enough stock for ${product.id} (requested ${item.qty}, available ${available})`
+        `Not enough stock for ${product.id} (requested ${item.qty}, available ${available})`,
       );
     }
 
@@ -206,7 +216,7 @@ function createOrder(input, list, customerList){
 
   const updatedProducts = list.map((pro) => ({
     ...pro,
-    stock: stockById[pro.id]
+    stock: stockById[pro.id],
   }));
 
   const order = {
@@ -215,18 +225,18 @@ function createOrder(input, list, customerList){
     date: new Date().toISOString().slice(0, 10),
     status: "pending",
     total,
-    items: input.items.map((item) => ({ ...item }))
+    items: input.items.map((item) => ({ ...item })),
   };
 
   return { order, updatedProducts };
 }
 
-// 
-const AllowedTransitions  = {
+//To udpate the status
+const AllowedTransitions = {
   pending: ["shipped", "cancelled"],
   shipped: ["delivered"],
   delivered: [],
-  cancelled: []
+  cancelled: [],
 };
 
 function updateStatus(order, newStatus) {
@@ -238,7 +248,9 @@ function updateStatus(order, newStatus) {
   const allowedNext = AllowedTransitions[currentStatus] || [];
 
   if (!allowedNext.includes(newStatus)) {
-    throw new Error(`Cannot change status from ${currentStatus} to ${newStatus}`);
+    throw new Error(
+      `Cannot change status from ${currentStatus} to ${newStatus}`,
+    );
   }
 
   const updatedOrder = {
@@ -246,12 +258,37 @@ function updateStatus(order, newStatus) {
     status: newStatus,
     items: Array.isArray(order.items)
       ? order.items.map((item) => ({ ...item }))
-      : order.items
+      : order.items,
   };
 
   return updatedOrder;
 }
 
+//warp create order function by a try .. catch ..
+function safeCreateOrder(input, list, customerList) {
+  try {
+    const result = createOrder(input, list, customerList);
+    return { ok: true, data: result };
+  } catch (error) {
+    return { ok: false, message: error.message };
+  } finally {
+    console.log("Order attempt finished");
+  }
+}
 
+//conver user text to a number
+function parseQuantity(text) {
+  if (typeof text !== "string" || text.trim() === "") {
+    throw new Error("Quantity must be a whole number greater than 0");
+  }
+
+  const num = Number(text.trim());
+
+  if (!Number.isFinite(num) || !Number.isInteger(num) || num <= 0) {
+    throw new Error("Quantity must be a whole number greater than 0");
+  }
+
+  return num;
+}
 
 

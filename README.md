@@ -3,3 +3,7 @@ The project to be done in pair that summarize all the things we have been workin
 
 # Why we but scripts in this order 
 It's because they share global variables and each file may only use what earlier files have already defined. data.js comes first since every other files need products, customers and orders, and helpers.js loads before the files that reuse it's functions. app.js is last because it manipulates the page using everything else.
+
+## When should a function throw and when should it return null?
+
+A function should **throw** an error when bad input breaks a rule and stops the code from doing its job safely. It should **return `null`** when not finding something is a normal, expected result. Throwing catches mistakes right away so broken data does not cause bigger bugs later. In this project(part 7), `parseQuantity(text)` in orders.js throws an error for `"abc"` or `"-1"` because an order cannot work without a valid, positive number. On the other hand, a function like `findProduct(id)` should return `null` if an item is missing, so the app can simply show a "Not found" message instead of crashing.
