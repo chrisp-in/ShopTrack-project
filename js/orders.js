@@ -27,8 +27,6 @@ function isValidOrderInput(input) {
   return true;
 }
 
-// this function(funcion 2 in part 6) done after chrispin done ++++++++
-
 //Count the orders by status
 
 function countByStatus(orderList) {
@@ -290,5 +288,3 @@ function parseQuantity(text) {
 
   return num;
 }
-
-

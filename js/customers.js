@@ -22,7 +22,6 @@ function normalizeEmail(email){
   return email.trim().toLowerCase();
 }
 
-console.log(customers[2].email);
 
 //Encrypt email
 function maskEmail(email){
