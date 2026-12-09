@@ -54,12 +54,25 @@ function explainComparisons(){
 
 }
 
-hello(); // For function expression only the var gets hoisted that's why we obtain uninitialized for const and let, and "hello is not a function" for var. 
-const hello = function(){
-    console.log("Hello, my name is Chris");
+// With const (or let), hello stays in the Temporal Dead Zone until this line runs,
+// so calling hello() early throws a ReferenceError (wrapped in try/catch to avoid a red error).
+// (With var, hello would hoist as undefined and throw TypeError: hello is not a function.)
+try {
+  hello();
+} catch (error) {
+  console.log("Caught early hello() call:", error.name, "-", error.message);
 }
 
-greeting()// For function declaration both the declaration and the body gets hoisted that's why we it can execute before it's defined.
-function greeting(){
-    console.log("Good morning, chirs");
+const hello = function () {
+  console.log("Hello, my name is Chris");
+};
+
+hello(); // Safe after initialization
+
+// For a function declaration, both the name and body are hoisted during creation,
+// so greeting() can be called before its definition line without errors.
+greeting();
+
+function greeting() {
+  console.log("Good morning, Chris");
 }
