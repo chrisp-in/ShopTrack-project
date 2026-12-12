@@ -39,3 +39,26 @@ function countInStock(list){
     return true;
 }
 
+function findFirstOutOfStock(list){
+    let count = 0;
+    for(let i = 0; i < list.length; i++){
+        if(products[i].stock === 0 || products[i].stock === null ){
+            count = i;
+            break;
+        }
+    } 
+    return products[count];
+
+} 
+
+function printNamesExcept(list, category){
+
+    for(let i = 0; i < list.length; i++){
+        if(list[i].category === category){
+            continue;
+        }
+        console.log(list[i]);
+    }
+    return true;
+}
+
